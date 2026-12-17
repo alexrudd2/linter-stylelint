@@ -31,6 +31,26 @@ describe('Helpers', () => {
     });
   });
 
+  describe('killWorker', () => {
+    const filePath = path.join(fixtures, 'good', 'good.css');
+
+    beforeEach(() => {
+      // Pulsar's test runner fakes timers, but starting the worker relies on them
+      jasmine.useRealClock();
+    });
+
+    afterEach(() => {
+      helpers.killWorker();
+    });
+
+    it('does not let a killed worker disrupt its replacement', async () => {
+      await helpers.resolveStylelintConfig(filePath, false);
+      helpers.killWorker();
+      const response = await helpers.resolveStylelintConfig(filePath, false);
+      expect(response.type).toBe('config');
+    });
+  });
+
   describe('applyFixedStyles', () => {
     const fixedText = `.style {
     color: blue;
