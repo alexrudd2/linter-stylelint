@@ -42,6 +42,9 @@ describe('The stylelint provider for Linter', () => {
   const { lint } = require('../lib/index.cjs').provideLinter();
 
   beforeEach(async () => {
+    // Pulsar's test runner fakes timers, but starting the worker relies on them
+    jasmine.useRealClock();
+
     atom.config.set('linter-stylelint-pulsar.noConfigBehavior', 'skip');
     atom.config.set('linter-stylelint-pulsar.showIgnored', false);
     atom.config.set('linter-stylelint-pulsar.fixOnSave', false);

@@ -12,7 +12,7 @@
     "atom": ">=1.7.0 <2.0.0"
   },
   "scripts": {
-    "test": "APM_TEST_PACKAGES='linter-stylelint-pulsar language-postcss' pulsar --test spec",
+    "test": "APM_TEST_PACKAGES='language-postcss' pulsar --test spec",
     "lint": "biome lint .",
     "prepare": "husky init"
   },
@@ -87,7 +87,6 @@
     "@biomejs/biome": "^2.5.12",
     "@stylistic/stylelint-plugin": "^6.0.0",
     "@types/jasmine": "^7.0.0",
-    "atom-jasmine2-test-runner": "^2.99.1",
     "husky": "9.1.7",
     "rimraf": "^6.1.4"
   },
@@ -119,5 +118,5 @@
       }
     ]
   },
-  "atomTestRunner": "atom-jasmine2-test-runner"
+  "atomTestRunner": "runners/jasmine2-test-runner"
 }

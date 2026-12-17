@@ -8,6 +8,8 @@ defaults: &defaults
     # Pre-install the required language file as package activation doesn't wait
     # for the installation to complete.
     PPM_TEST_PACKAGES: "language-postcss"
+    # Pulsar's bundled test runner only loads the installed packages listed here.
+    APM_TEST_PACKAGES: "language-postcss"
   steps:
     # Restore project state
     - attach_workspace:
